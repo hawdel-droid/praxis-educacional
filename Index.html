@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Práxis Educacional: notícias, conhecimentos e materiais para profissionais da educação.">
+    <meta name="theme-color" content="#c8102e">
+
+    <title>Práxis Educacional — Informação e conhecimento</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- BARRA SUPERIOR -->
+    <div class="topbar">
+        <div class="container topbar-content">
+            <span>INFORMAÇÃO • EDUCAÇÃO • CONHECIMENTO</span>
+            <span id="current-date"></span>
+        </div>
+    </div>
+
+    <!-- CABEÇALHO -->
+    <header class="site-header">
+
+        <div class="container header-main">
+
+            <a href="#inicio" class="brand" aria-label="Práxis Educacional - Início">
+                <span class="brand-name">PRÁXIS</span>
+                <span class="brand-description">EDUCACIONAL</span>
+            </a>
+
+            <p class="header-message">
+                Informação e conhecimento para quem transforma a educação.
+            </p>
+
+            <a href="#newsletter" class="header-subscribe">
+                Receber novidades
+            </a>
+
+            <button
+                class="menu-toggle"
+                type="button"
+                aria-label="Abrir menu"
+                aria-expanded="false"
+                aria-controls="main-navigation"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+        </div>
+
+        <!-- MENU -->
+        <nav class="main-nav" id="main-navigation">
+
+            <div class="container nav-content">
+
+                <a href="#inicio">Início</a>
+                <a href="#noticias" data-category="">Notícias</a>
+                <a href="#noticias" data-category="EDUCAÇÃO">Educação</a>
+                <a href="#noticias" data-category="FORMAÇÃO DOCENTE">Formação docente</a>
+                <a href="#noticias" data-category="TECNOLOGIA EDUCACIONAL">Tecnologia</a>
+                <a href="#materiais">Materiais</a>
+
+                <form class="search-form" id="search-form" role="search">
+                    <input
+                        type="search"
+                        id="search-input"
+                        placeholder="Buscar notícia..."
+                        aria-label="Buscar notícia"
+                    >
+                    <button type="submit" aria-label="Pesquisar">
+                        <span aria-hidden="true">⌕</span>
+                    </button>
+                </form>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main>
+
+        <!-- PÁGINA INICIAL DO PORTAL -->
+        <div id="home-view">
+
+            <!-- APRESENTAÇÃO -->
+            <section class="container portal-intro" id="inicio">
+
+                <div class="portal-intro-copy">
+                    <span class="eyebrow">PORTAL DE EDUCAÇÃO</span>
+
+                    <h1>
+                        Informação que inspira.
+                        <span>Conhecimento que transforma.</span>
+                    </h1>
+
+                    <p>
+                        Notícias, reflexões e conteúdos para acompanhar
+                        as mudanças na educação e contribuir com a
+                        formação de profissionais.
+                    </p>
+
+                    <div class="intro-actions">
+                        <a href="#noticias" class="button-primary">
+                            Explorar conteúdos
+                            <span aria-hidden="true">→</span>
+                        </a>
+                        <span class="intro-note">Ideias para transformar a educação.</span>
+                    </div>
+                </div>
+
+                <a
+                    class="hero-visual"
+                    href="#noticia/educacao-transformacao"
+                    aria-label="Leia o destaque: Educação e transformação social"
+                >
+                    <img
+                        src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=85"
+                        alt="Estudantes aprendendo em sala de aula"
+                        fetchpriority="high"
+                    >
+                    <span class="hero-visual-shade"></span>
+                    <span class="hero-note">
+                        <span class="hero-note-label">DESTAQUE • EDUCAÇÃO</span>
+                        <strong>Educação e transformação social</strong>
+                        <span class="hero-note-link">Leia a matéria <span aria-hidden="true">↗</span></span>
+                    </span>
+                </a>
+
+            </section>
+
+            <div class="container value-strip" aria-label="Sobre os conteúdos da Práxis">
+                <div class="value-item">
+                    <span class="value-number">01</span>
+                    <span><strong>Conteúdo aberto</strong><small>Leia sem precisar se cadastrar.</small></span>
+                </div>
+                <div class="value-item">
+                    <span class="value-number">02</span>
+                    <span><strong>Temas organizados</strong><small>Educação, formação e tecnologia.</small></span>
+                </div>
+                <div class="value-item">
+                    <span class="value-number">03</span>
+                    <span><strong>Feito para educadores</strong><small>Informação que inspira a prática.</small></span>
+                </div>
+            </div>
+
+            <!-- NOTÍCIAS -->
+            <section class="section-block" id="noticias">
+
+                <div class="container">
+
+                    <div class="section-title">
+
+                        <div>
+                            <span class="eyebrow">ATUALIDADES E CONHECIMENTO</span>
+                            <h2>Notícias sobre educação</h2>
+                        </div>
+
+                        <span class="section-description">
+                            Conteúdo para informar e refletir.
+                        </span>
+
+                    </div>
+
+
+                    <!-- OS CARDS SÃO GERADOS PELO JAVASCRIPT -->
+                    <div class="news-grid" id="news-grid">
+
+                        <p class="loading-message">
+                            Carregando notícias...
+                        </p>
+
+                    </div>
+
+                    <p class="search-feedback" id="search-feedback" aria-live="polite"></p>
+
+                </div>
+
+            </section>
+
+
+            <!-- MATERIAIS -->
+            <section class="section-block materials-section" id="materiais">
+
+                <div class="container materials-layout">
+
+                    <div class="materials-copy">
+
+                        <span class="eyebrow">EXPLORE POR TEMA</span>
+
+                        <h2>
+                            Conteúdo que acompanha a sua prática.
+                        </h2>
+
+                        <p>
+                            Encontre leituras e ideias para ampliar seu
+                            repertório sobre educação, desenvolvimento
+                            profissional e tecnologia.
+                        </p>
+
+                        <a href="#newsletter" class="button-primary">
+                            Acompanhar novidades
+                        </a>
+
+                    </div>
+
+                    <nav class="resource-categories" aria-label="Explore conteúdos por tema">
+                        <a href="#noticias" class="resource-card" data-category="EDUCAÇÃO">
+                            <span class="resource-index">01</span>
+                            <span class="resource-copy">
+                                <strong>Educação e sociedade</strong>
+                                <small>O papel da educação na transformação social.</small>
+                            </span>
+                            <span class="resource-arrow" aria-hidden="true">→</span>
+                        </a>
+
+                        <a href="#noticias" class="resource-card" data-category="FORMAÇÃO DOCENTE">
+                            <span class="resource-index">02</span>
+                            <span class="resource-copy">
+                                <strong>Formação docente</strong>
+                                <small>Aprendizagem contínua para quem educa.</small>
+                            </span>
+                            <span class="resource-arrow" aria-hidden="true">→</span>
+                        </a>
+
+                        <a href="#noticias" class="resource-card" data-category="TECNOLOGIA EDUCACIONAL">
+                            <span class="resource-index">03</span>
+                            <span class="resource-copy">
+                                <strong>Tecnologia educacional</strong>
+                                <small>Recursos digitais com propósito pedagógico.</small>
+                            </span>
+                            <span class="resource-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </nav>
+
+                </div>
+
+            </section>
+
+
+            <!-- NEWSLETTER -->
+            <section class="newsletter-section" id="newsletter">
+
+                <div class="container newsletter-layout">
+
+                    <div class="newsletter-copy">
+
+                        <span class="eyebrow">FIQUE POR DENTRO</span>
+
+                        <h2>
+                            Receba novidades da Práxis.
+                        </h2>
+
+                        <p>
+                            Cadastre seu e-mail para acompanhar novos
+                            conteúdos, informações e oportunidades
+                            na área da educação.
+                        </p>
+
+                    </div>
+
+
+                    <form class="newsletter-form" id="newsletter-form">
+
+                        <label for="subscriber-name">Nome</label>
+
+                        <input
+                            type="text"
+                            id="subscriber-name"
+                            placeholder="Seu nome"
+                            autocomplete="name"
+                            required
+                        >
+
+                        <label for="subscriber-email">E-mail</label>
+
+                        <input
+                            type="email"
+                            id="subscriber-email"
+                            placeholder="Seu melhor e-mail"
+                            autocomplete="email"
+                            required
+                        >
+
+                        <label class="consent-label">
+                            <input type="checkbox" id="subscriber-consent" required>
+
+                            <span>
+                                Aceito receber novidades e comunicações
+                                da Práxis Educacional.
+                            </span>
+                        </label>
+
+                        <button type="submit" class="button-primary">
+                            Cadastrar e-mail
+                        </button>
+
+                        <p class="form-message" id="newsletter-message" aria-live="polite"></p>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- PÁGINA DO ARTIGO -->
+        <section class="article-page" id="article-view" hidden>
+
+            <div class="container">
+
+                <div class="article-navigation">
+                    <button type="button" id="back-to-home" class="back-button">
+                        ← Voltar para as notícias
+                    </button>
+                </div>
+
+                <article id="article-content">
+                    <!-- O conteúdo completo será inserido pelo JavaScript -->
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JANELA DO MATERIAL -->
+    <div class="modal-overlay" id="material-modal" hidden>
+
+        <div
+            class="modal-box"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-title"
+        >
+
+            <button
+                type="button"
+                class="modal-close"
+                id="close-modal"
+                aria-label="Fechar janela"
+            >
+                ×
+            </button>
+
+            <span class="eyebrow">MATERIAL COMPLEMENTAR</span>
+
+            <h2 id="modal-title">
+                Receba o material desta notícia
+            </h2>
+
+            <p id="modal-description">
+                Informe seu e-mail para simular o recebimento do material.
+            </p>
+
+            <form id="material-form">
+
+                <label for="material-email">Seu e-mail</label>
+
+                <input
+                    type="email"
+                    id="material-email"
+                    placeholder="voce@exemplo.com"
+                    required
+                >
+
+                <button type="submit" class="button-primary">
+                    Solicitar material
+                </button>
+
+                <p class="form-message" id="material-message" aria-live="polite"></p>
+
+            </form>
+
+            <p class="modal-disclaimer">
+                Demonstração: nenhum e-mail será enviado ou armazenado.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- RODAPÉ -->
+    <footer class="site-footer">
+
+        <div class="container footer-main">
+
+            <div class="footer-brand">
+
+                <a href="#inicio" class="brand footer-logo">
+                    <span class="brand-name">PRÁXIS</span>
+                    <span class="brand-description">EDUCACIONAL</span>
+                </a>
+
+                <p>
+                    Informação, educação e conhecimento
+                    para transformar realidades.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+                <h3>Portal</h3>
+                <a href="#inicio">Início</a>
+                <a href="#noticias">Notícias</a>
+                <a href="#materiais">Materiais</a>
+            </div>
+
+
+            <div class="footer-column">
+                <h3>Conteúdos</h3>
+                <a href="#noticias">Educação</a>
+                <a href="#noticias">Formação docente</a>
+                <a href="#noticias">Tecnologia</a>
+            </div>
+
+
+            <div class="footer-column">
+                <h3>Contato</h3>
+                <a href="#newsletter">Receber novidades</a>
+            </div>
+
+        </div>
+
+
+        <div class="container footer-bottom">
+
+            <p>
+                © <span id="current-year"></span>
+                Práxis Educacional. Todos os direitos reservados.
+            </p>
+
+            <p>Um espaço de informação e conhecimento.</p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
