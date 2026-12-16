@@ -286,6 +286,80 @@ const articles = [
 
 ];
 
+const LOCAL_ARTICLES_KEY = 'praxis-local-articles-v1';
+const articleCategories = new Set([
+    'EDUCAÇÃO',
+    'FORMAÇÃO DOCENTE',
+    'TECNOLOGIA EDUCACIONAL'
+]);
+let localStorageReady = true;
+
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[character]);
+}
+
+function isValidLocalArticle(article) {
+    if (!article || typeof article !== 'object') return false;
+
+    const stringFields = [
+        'id',
+        'category',
+        'date',
+        'readTime',
+        'title',
+        'subtitle',
+        'image',
+        'imageAlt',
+        'excerpt',
+        'material',
+        'body'
+    ];
+
+    if (!stringFields.every(field => typeof article[field] === 'string')) {
+        return false;
+    }
+
+    if (!/^[a-z0-9-]+$/.test(article.id) || !articleCategories.has(article.category)) {
+        return false;
+    }
+
+    try {
+        return new URL(article.image).protocol === 'https:';
+    } catch (error) {
+        return false;
+    }
+}
+
+function loadLocalArticles() {
+    try {
+        const storedValue = localStorage.getItem(LOCAL_ARTICLES_KEY);
+        const parsedArticles = storedValue ? JSON.parse(storedValue) : [];
+
+        if (!Array.isArray(parsedArticles) || !parsedArticles.every(isValidLocalArticle)) {
+            throw new TypeError('O armazenamento local contém notícias inválidas.');
+        }
+
+        return parsedArticles;
+    } catch (error) {
+        localStorageReady = false;
+        console.error('Não foi possível carregar as notícias locais da Práxis.', error);
+
+        const storageMessage = document.querySelector('#admin-storage-message');
+        if (storageMessage) {
+            storageMessage.textContent =
+                'Não foi possível ler as notícias salvas neste navegador. O armazenamento pode estar indisponível ou corrompido.';
+        }
+
+        return [];
+    }
+}
+
 
 /* =====================================================
    2. ELEMENTOS PRINCIPAIS DA PÁGINA
@@ -293,10 +367,15 @@ const articles = [
 
 const homeView = document.querySelector('#home-view');
 const articleView = document.querySelector('#article-view');
+const adminView = document.querySelector('#admin-view');
 const articleContent = document.querySelector('#article-content');
 
 const newsGrid = document.querySelector('#news-grid');
 const backButton = document.querySelector('#back-to-home');
+const adminStorageMessage = document.querySelector('#admin-storage-message');
+const savedArticles = loadLocalArticles();
+
+articles.push(...savedArticles);
 
 
 /* =====================================================
@@ -319,14 +398,14 @@ function renderNews(items = articles) {
         <article class="news-card${index === 0 && items.length >= 3 ? ' news-card-featured' : ''}">
 
             <a
-                href="#noticia/${article.id}"
+                href="#noticia/${escapeHtml(article.id)}"
                 class="news-image"
-                aria-label="Ler: ${article.title}"
+                aria-label="Ler: ${escapeHtml(article.title)}"
             >
 
                 <img
-                    src="${article.image}"
-                    alt="${article.imageAlt}"
+                    src="${escapeHtml(article.image)}"
+                    alt="${escapeHtml(article.imageAlt)}"
                     loading="lazy"
                 >
 
@@ -335,25 +414,25 @@ function renderNews(items = articles) {
             <div class="news-info">
 
                 <span class="category-label">
-                    ${article.category}
+                    ${escapeHtml(article.category)}
                 </span>
 
                 <span class="news-date">
-                    ${article.date}
+                    ${escapeHtml(article.date)}
                 </span>
 
                 <h3>
-                    <a href="#noticia/${article.id}">
-                        ${article.title}
+                    <a href="#noticia/${escapeHtml(article.id)}">
+                        ${escapeHtml(article.title)}
                     </a>
                 </h3>
 
                 <p>
-                    ${article.excerpt}
+                    ${escapeHtml(article.excerpt)}
                 </p>
 
                 <a
-                    href="#noticia/${article.id}"
+                    href="#noticia/${escapeHtml(article.id)}"
                     class="news-read"
                 >
                     Ler notícia completa →
@@ -382,30 +461,37 @@ function openArticle(articleId) {
         return;
     }
 
+    const articleBody = article.body
+        ? article.body
+            .split(/\r?\n\s*\r?\n/)
+            .map(paragraph => `<p>${escapeHtml(paragraph.trim()).replace(/\r?\n/g, '<br>')}</p>`)
+            .join('')
+        : article.content;
+
     // Monta o artigo completo
     articleContent.innerHTML = `
 
         <header class="article-header">
 
             <span class="category-label">
-                ${article.category}
+                ${escapeHtml(article.category)}
             </span>
 
             <h1>
-                ${article.title}
+                ${escapeHtml(article.title)}
             </h1>
 
             <p class="article-subtitle">
-                ${article.subtitle}
+                ${escapeHtml(article.subtitle)}
             </p>
 
             <div class="article-meta">
 
                 <span>Práxis Educacional</span>
 
-                <span>${article.date}</span>
+                <span>${escapeHtml(article.date)}</span>
 
-                <span>${article.readTime}</span>
+                <span>${escapeHtml(article.readTime)}</span>
 
             </div>
 
@@ -415,8 +501,8 @@ function openArticle(articleId) {
         <figure class="article-cover">
 
             <img
-                src="${article.image}"
-                alt="${article.imageAlt}"
+                src="${escapeHtml(article.image)}"
+                alt="${escapeHtml(article.imageAlt)}"
             >
 
             <figcaption>
@@ -428,7 +514,7 @@ function openArticle(articleId) {
 
         <div class="article-body">
 
-            ${article.content}
+            ${articleBody}
 
         </div>
 
@@ -446,13 +532,13 @@ function openArticle(articleId) {
             <p>
                 Preparamos um material complementar demonstrativo
                 relacionado a esta notícia:
-                <strong>${article.material}</strong>.
+                <strong>${escapeHtml(article.material)}</strong>.
             </p>
 
             <button
                 type="button"
                 class="button-primary receive-material"
-                data-article-id="${article.id}"
+                data-article-id="${escapeHtml(article.id)}"
             >
                 Receber material
             </button>
@@ -464,6 +550,7 @@ function openArticle(articleId) {
     // Mostra a página do artigo
     homeView.hidden = true;
     articleView.hidden = false;
+    adminView.hidden = true;
 
     // Fecha o menu mobile se estiver aberto
     closeMobileMenu();
@@ -484,6 +571,7 @@ function openArticle(articleId) {
 function showHome() {
 
     articleView.hidden = true;
+    adminView.hidden = true;
     homeView.hidden = false;
 
     closeMobileMenu();
@@ -493,6 +581,20 @@ function showHome() {
         behavior: 'instant'
     });
 
+}
+
+function showAdmin() {
+    homeView.hidden = true;
+    articleView.hidden = true;
+    adminView.hidden = false;
+
+    closeMobileMenu();
+    renderSavedArticleList();
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'instant'
+    });
 }
 
 
@@ -510,9 +612,13 @@ function handleNavigation() {
 
         openArticle(articleId);
 
+    } else if (currentHash === '#administrador') {
+
+        showAdmin();
+
     } else {
 
-        if (!articleView.hidden) {
+        if (!articleView.hidden || !adminView.hidden) {
             const target = document.getElementById(currentHash.slice(1));
 
             showHome();
@@ -551,6 +657,141 @@ if (backButton) {
 
     });
 
+}
+
+const backFromAdminButton = document.querySelector('#back-from-admin');
+
+if (backFromAdminButton) {
+    backFromAdminButton.addEventListener('click', () => {
+        window.location.hash = '#inicio';
+    });
+}
+
+const adminForm = document.querySelector('#admin-form');
+const adminFormMessage = document.querySelector('#admin-form-message');
+const adminArticleCount = document.querySelector('#admin-article-count');
+const adminArticleList = document.querySelector('#admin-article-list');
+
+function renderSavedArticleList() {
+    if (!adminArticleCount || !adminArticleList) return;
+
+    const count = savedArticles.length;
+    adminArticleCount.textContent =
+        `${count} notícia${count === 1 ? '' : 's'} adicionada${count === 1 ? '' : 's'}`;
+
+    adminArticleList.replaceChildren();
+
+    savedArticles.slice().reverse().forEach(article => {
+        const item = document.createElement('li');
+        const details = document.createElement('span');
+
+        item.textContent = article.title;
+        details.textContent = `${article.category} · ${article.date}`;
+        item.append(details);
+        adminArticleList.append(item);
+    });
+}
+
+function createArticleId(title) {
+    const slug = title
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '') || 'noticia';
+
+    let id = `${slug}-${Date.now().toString(36)}`;
+    let suffix = 1;
+
+    while (articles.some(article => article.id === id)) {
+        id = `${slug}-${Date.now().toString(36)}-${suffix++}`;
+    }
+
+    return id;
+}
+
+if (adminForm) {
+    adminForm.addEventListener('submit', event => {
+        event.preventDefault();
+        adminFormMessage.textContent = '';
+
+        if (!localStorageReady) {
+            adminFormMessage.textContent =
+                'Não posso salvar sem antes conseguir ler os dados locais existentes. Verifique as permissões e recarregue a página.';
+            return;
+        }
+
+        const title = document.querySelector('#admin-title').value.trim();
+        const category = document.querySelector('#admin-category').value;
+        const excerpt = document.querySelector('#admin-excerpt').value.trim();
+        const body = document.querySelector('#admin-content').value.trim();
+        const imageUrl = document.querySelector('#admin-image').value.trim();
+
+        if (title.length < 5 || !articleCategories.has(category) || !excerpt || !body) {
+            adminFormMessage.textContent =
+                'Preencha o título, a categoria, o resumo e o texto completo corretamente.';
+            return;
+        }
+
+        if (imageUrl) {
+            try {
+                if (new URL(imageUrl).protocol !== 'https:') {
+                    adminFormMessage.textContent =
+                        'A imagem precisa usar um endereço seguro iniciado por https://.';
+                    return;
+                }
+            } catch (error) {
+                adminFormMessage.textContent =
+                    'Informe um endereço válido para a imagem ou deixe o campo vazio.';
+                return;
+            }
+        }
+
+        const minutesToRead = Math.max(1, Math.ceil(body.split(/\s+/).length / 200));
+        const article = {
+            id: createArticleId(title),
+            category,
+            date: new Date().toLocaleDateString('pt-BR', {
+                day: '2-digit',
+                month: 'long',
+                year: 'numeric'
+            }),
+            readTime: `${minutesToRead} minuto${minutesToRead === 1 ? '' : 's'} de leitura`,
+            title,
+            subtitle: document.querySelector('#admin-subtitle').value.trim() || excerpt,
+            image: imageUrl || articles[0].image,
+            imageAlt: document.querySelector('#admin-image-alt').value.trim() || title,
+            excerpt,
+            material: document.querySelector('#admin-material').value.trim()
+                || 'Material complementar demonstrativo',
+            body
+        };
+
+        try {
+            localStorage.setItem(
+                LOCAL_ARTICLES_KEY,
+                JSON.stringify([...savedArticles, article])
+            );
+        } catch (error) {
+            console.error('Não foi possível salvar a notícia localmente.', error);
+            adminFormMessage.textContent =
+                'A notícia não foi salva. O armazenamento deste navegador está indisponível ou sem espaço.';
+            return;
+        }
+
+        savedArticles.push(article);
+        articles.push(article);
+
+        searchInput.value = '';
+        activeCategory = '';
+        categoryLinks.forEach(link => link.classList.remove('is-active'));
+        renderNews();
+        renderSavedArticleList();
+
+        adminForm.reset();
+        adminFormMessage.textContent =
+            'Notícia salva neste navegador e adicionada ao portal.';
+    });
 }
 
 

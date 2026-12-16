@@ -340,6 +340,95 @@
 
         </section>
 
+        <!-- PAINEL LOCAL DE CADASTRO DE NOTÍCIAS -->
+        <section class="admin-page" id="admin-view" hidden>
+            <div class="container">
+                <div class="admin-heading">
+                    <div>
+                        <span class="eyebrow">PAINEL ADMINISTRATIVO LOCAL</span>
+                        <h1>Adicionar notícia</h1>
+                        <p>Preencha os dados abaixo para incluir uma notícia neste navegador.</p>
+                    </div>
+                    <button type="button" class="back-button" id="back-from-admin">
+                        ← Voltar ao portal
+                    </button>
+                </div>
+
+                <p class="admin-demo-notice" role="note">
+                    <strong>Importante:</strong> este painel não tem login e salva as notícias apenas neste navegador.
+                    Elas não são publicadas para outros visitantes nem compartilhadas com outros dispositivos.
+                </p>
+                <p class="form-message admin-storage-message" id="admin-storage-message" aria-live="polite"></p>
+
+                <div class="admin-layout">
+                    <form class="admin-form" id="admin-form">
+                        <div class="admin-form-grid">
+                            <div class="admin-field admin-field-wide">
+                                <label for="admin-title">Título da notícia *</label>
+                                <input type="text" id="admin-title" maxlength="140" required>
+                            </div>
+
+                            <div class="admin-field">
+                                <label for="admin-category">Categoria *</label>
+                                <select id="admin-category" required>
+                                    <option value="">Selecione uma categoria</option>
+                                    <option value="EDUCAÇÃO">Educação</option>
+                                    <option value="FORMAÇÃO DOCENTE">Formação docente</option>
+                                    <option value="TECNOLOGIA EDUCACIONAL">Tecnologia educacional</option>
+                                </select>
+                            </div>
+
+                            <div class="admin-field">
+                                <label for="admin-subtitle">Subtítulo</label>
+                                <input type="text" id="admin-subtitle" maxlength="220">
+                            </div>
+
+                            <div class="admin-field admin-field-wide">
+                                <label for="admin-excerpt">Resumo para o card *</label>
+                                <textarea id="admin-excerpt" rows="3" maxlength="260" required></textarea>
+                            </div>
+
+                            <div class="admin-field admin-field-wide">
+                                <label for="admin-image">URL da imagem de capa (opcional)</label>
+                                <input type="url" id="admin-image" placeholder="https://...">
+                            </div>
+
+                            <div class="admin-field admin-field-wide">
+                                <label for="admin-image-alt">Descrição da imagem (acessibilidade)</label>
+                                <input type="text" id="admin-image-alt" maxlength="180">
+                            </div>
+
+                            <div class="admin-field admin-field-wide">
+                                <label for="admin-content">Texto completo *</label>
+                                <textarea
+                                    id="admin-content"
+                                    rows="12"
+                                    maxlength="20000"
+                                    placeholder="Escreva o conteúdo da notícia. Separe os parágrafos com uma linha em branco."
+                                    required
+                                ></textarea>
+                            </div>
+
+                            <div class="admin-field admin-field-wide">
+                                <label for="admin-material">Nome do material complementar</label>
+                                <input type="text" id="admin-material" maxlength="140">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="button-primary">Salvar notícia neste navegador</button>
+                        <p class="form-message" id="admin-form-message" aria-live="polite"></p>
+                    </form>
+
+                    <aside class="admin-library">
+                        <span class="eyebrow">SEUS CADASTROS LOCAIS</span>
+                        <h2 id="admin-article-count">0 notícias adicionadas</h2>
+                        <p>As notícias novas aparecem na página inicial e ficam salvas no armazenamento local deste navegador.</p>
+                        <ul id="admin-article-list" aria-live="polite"></ul>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
     </main>
 
 
@@ -439,6 +528,7 @@
             <div class="footer-column">
                 <h3>Contato</h3>
                 <a href="#newsletter">Receber novidades</a>
+                <a href="#administrador">Painel administrativo local</a>
             </div>
 
         </div>
